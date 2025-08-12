@@ -1,0 +1,22 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background: #f8f9fa;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: rgb(186, 180, 224);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+a {
+    text-decoration: none;
+    color: rgb(80, 85, 87);
+}
+
+a:hover {
+    text-decoration: underline;
+}

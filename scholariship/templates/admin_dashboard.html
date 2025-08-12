@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Student</th>
+        <th>Scholarship</th>
+        <th>Status</th>
+        <th>Document</th>
+        <th>Action</th>
+    </tr>
+    {% for app in apps %}
+    <tr>
+        <td>{{ app[1] }}</td>
+        <td>{{ app[2] }}</td>
+        <td>{{ app[3] }}</td>
+        <td><a href="{{ url_for('uploaded_file', filename=app[4]) }}">View</a></td>
+        <td>
+            <a href="{{ url_for('approve', app_id=app[0]) }}">Approve</a> |
+            <a href="{{ url_for('reject', app_id=app[0]) }}">Reject</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

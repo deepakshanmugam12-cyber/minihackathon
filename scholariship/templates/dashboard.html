@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Applications</h2>
+<p><a href="{{ url_for('apply') }}">Apply for Scholarship</a></p>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Scholarship</th>
+        <th>Status</th>
+        <th>Document</th>
+    </tr>
+    {% for app in apps %}
+    <tr>
+        <td>{{ app[2] }}</td>
+        <td>{{ app[3] }}</td>
+        <td><a href="{{ url_for('uploaded_file', filename=app[4]) }}">View</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
